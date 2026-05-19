@@ -1,9 +1,9 @@
 <template>
-  <div class="login-container flex-center">
-    <div class="login-card">
-      <h2 class="login-title">Admin Demo</h2>
-      <p class="login-subtitle">后台管理系统</p>
-      <el-form ref="loginFormRef" :model="loginForm" :rules="loginRules" class="login-form">
+  <div class="w-full h-screen flex items-center justify-center bg-gradient-to-br from-[#667eea] to-[#764ba2]">
+    <div class="w-[420px] p-10 bg-white rounded-xl shadow-2xl">
+      <h2 class="text-center text-3xl font-bold text-text-primary">Admin Demo</h2>
+      <p class="text-center text-sm text-text-secondary mt-2 mb-8">后台管理系统</p>
+      <el-form ref="loginFormRef" :model="loginForm" :rules="loginRules">
         <el-form-item prop="username">
           <el-input
             v-model="loginForm.username"
@@ -24,7 +24,7 @@
           />
         </el-form-item>
         <el-form-item>
-          <div class="login-options flex-between">
+          <div class="w-full flex items-center justify-between">
             <el-checkbox v-model="rememberMe">记住密码</el-checkbox>
           </div>
         </el-form-item>
@@ -32,7 +32,7 @@
           <el-button
             type="primary"
             size="large"
-            class="login-btn"
+            class="w-full"
             :loading="loading"
             @click="handleLogin"
           >
@@ -88,35 +88,4 @@ const handleLogin = async () => {
 </script>
 
 <style scoped>
-.login-container {
-  width: 100%;
-  height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-.login-card {
-  width: 420px;
-  padding: 40px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-}
-.login-title {
-  text-align: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: #303133;
-}
-.login-subtitle {
-  text-align: center;
-  font-size: 14px;
-  color: #909399;
-  margin-top: 8px;
-  margin-bottom: 30px;
-}
-.login-options {
-  width: 100%;
-}
-.login-btn {
-  width: 100%;
-}
 </style>

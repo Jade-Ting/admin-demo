@@ -1,14 +1,14 @@
 <template>
-  <div class="home-container">
+  <div>
     <!-- 统计卡片 -->
-    <el-row :gutter="16" class="stat-row">
+    <el-row :gutter="16">
       <el-col :span="6" v-for="item in statCards" :key="item.title">
-        <div class="stat-card" :style="{ borderTop: `3px solid ${item.color}` }">
-          <div class="stat-info">
-            <p class="stat-title">{{ item.title }}</p>
-            <p class="stat-value" :style="{ color: item.color }">{{ item.value }}</p>
+        <div class="flex items-center justify-between p-5 bg-white rounded" :style="{ borderTop: `3px solid ${item.color}` }">
+          <div>
+            <p class="text-sm text-text-secondary mb-2">{{ item.title }}</p>
+            <p class="text-[28px] font-bold" :style="{ color: item.color }">{{ item.value }}</p>
           </div>
-          <el-icon class="stat-icon" :style="{ color: item.color }">
+          <el-icon class="text-5xl opacity-20" :style="{ color: item.color }">
             <component :is="item.icon" />
           </el-icon>
         </div>
@@ -16,20 +16,20 @@
     </el-row>
 
     <!-- 图表区域 -->
-    <el-row :gutter="16" class="mt-20">
+    <el-row :gutter="16" class="mt-5">
       <el-col :span="16">
-        <div class="card">
-          <h3 class="card-title">访问趋势</h3>
-          <div class="chart-placeholder flex-center">
+        <div class="bg-white rounded p-5">
+          <h3 class="text-base font-semibold mb-5 text-text-primary">访问趋势</h3>
+          <div class="h-[300px] bg-[#fafafa] rounded flex items-center justify-center">
             <el-empty description="图表区域（可集成 ECharts）" />
           </div>
         </div>
       </el-col>
       <el-col :span="8">
-        <div class="card">
-          <h3 class="card-title">快捷操作</h3>
-          <div class="quick-actions">
-            <el-button v-for="action in quickActions" :key="action.label" class="action-btn" @click="$router.push(action.path)">
+        <div class="bg-white rounded p-5">
+          <h3 class="text-base font-semibold mb-5 text-text-primary">快捷操作</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <el-button v-for="action in quickActions" :key="action.label" class="!flex !flex-col !items-center !h-20 !gap-2" @click="$router.push(action.path)">
               <el-icon><component :is="action.icon" /></el-icon>
               <span>{{ action.label }}</span>
             </el-button>
@@ -39,8 +39,8 @@
     </el-row>
 
     <!-- 最近动态 -->
-    <div class="card mt-20">
-      <h3 class="card-title">最近动态</h3>
+    <div class="bg-white rounded p-5 mt-5">
+      <h3 class="text-base font-semibold mb-5 text-text-primary">最近动态</h3>
       <el-timeline>
         <el-timeline-item
           v-for="(item, index) in activities"
@@ -86,48 +86,4 @@ const activities = ref([
 </script>
 
 <style scoped>
-.stat-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px;
-  background: #fff;
-  border-radius: var(--border-radius);
-}
-.stat-title {
-  font-size: 14px;
-  color: #909399;
-  margin-bottom: 8px;
-}
-.stat-value {
-  font-size: 28px;
-  font-weight: 700;
-}
-.stat-icon {
-  font-size: 48px;
-  opacity: 0.2;
-}
-.card-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  color: #303133;
-}
-.chart-placeholder {
-  height: 300px;
-  background: #fafafa;
-  border-radius: var(--border-radius);
-}
-.quick-actions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-.action-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 80px;
-  gap: 8px;
-}
 </style>

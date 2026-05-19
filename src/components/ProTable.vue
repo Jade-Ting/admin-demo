@@ -1,7 +1,7 @@
 <template>
-  <div class="pro-table">
+  <div class="p-5 bg-white rounded">
     <!-- 搜索区域 -->
-    <div class="search-wrapper" v-if="searchColumns.length">
+    <div v-if="searchColumns.length">
       <el-form :model="searchForm" inline>
         <el-form-item v-for="col in searchColumns" :key="col.prop" :label="col.label">
           <el-input
@@ -40,8 +40,8 @@
     </div>
 
     <!-- 工具栏 -->
-    <div class="table-header flex-between mb-10">
-      <div class="table-header-left">
+    <div class="flex items-center justify-between mb-2.5">
+      <div>
         <slot name="tableHeader" />
       </div>
     </div>
@@ -85,7 +85,7 @@
     </el-table>
 
     <!-- 分页 -->
-    <div class="pagination-wrapper flex-end mt-10" v-if="pagination">
+    <div class="flex justify-end mt-2.5" v-if="pagination">
       <el-pagination
         v-model:current-page="pageParams.pageNum"
         v-model:page-size="pageParams.pageSize"
@@ -192,12 +192,4 @@ defineExpose({ fetchTableData, tableData, searchForm, pageParams })
 </script>
 
 <style scoped>
-.pro-table {
-  padding: 20px;
-  background: #fff;
-  border-radius: var(--border-radius);
-}
-.pagination-wrapper {
-  justify-content: flex-end;
-}
 </style>

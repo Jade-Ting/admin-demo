@@ -1,39 +1,269 @@
-/* 公共样式 */
-.flex {
-  display: flex;
+@reference "tailwindcss";
+
+/* ============================================
+   shadcn/ui 风格 - Element Plus 主题覆盖
+   ============================================ */
+
+/* --- CSS 变量 --- */
+:root {
+  --el-color-primary: oklch(0.546 0.245 262.88);
+  --el-color-primary-light-3: oklch(0.65 0.2 262.88);
+  --el-color-primary-light-5: oklch(0.75 0.15 262.88);
+  --el-color-primary-light-7: oklch(0.85 0.08 262.88);
+  --el-color-primary-light-8: oklch(0.90 0.05 262.88);
+  --el-color-primary-light-9: oklch(0.95 0.025 262.88);
+  --el-color-primary-dark-2: oklch(0.48 0.22 262.88);
+  --el-color-success: oklch(0.588 0.158 163.68);
+  --el-color-warning: oklch(0.681 0.162 75.45);
+  --el-color-danger: oklch(0.577 0.245 27.33);
+  --el-color-info: oklch(0.556 0.009 285.75);
+  --el-border-radius-base: 6px;
+  --el-border-color: oklch(0.922 0.004 285.82);
+  --el-border-color-light: oklch(0.945 0.002 285.94);
+  --el-border-color-lighter: oklch(0.96 0.001 285.94);
+  --el-border-color-extra-light: oklch(0.975 0.001 285.94);
+  --el-fill-color: oklch(0.97 0.001 285.94);
+  --el-fill-color-light: oklch(0.98 0.001 285.94);
+  --el-fill-color-lighter: oklch(0.99 0 0);
+  --el-fill-color-blank: oklch(1 0 0);
+  --el-text-color-primary: oklch(0.145 0.004 285.82);
+  --el-text-color-regular: oklch(0.40 0.008 285.75);
+  --el-text-color-secondary: oklch(0.556 0.009 285.75);
+  --el-text-color-placeholder: oklch(0.708 0.006 285.75);
+  --el-bg-color: oklch(1 0 0);
+  --el-bg-color-page: oklch(0.985 0.001 285.94);
+  --el-bg-color-overlay: oklch(1 0 0);
+  --el-font-size-base: 14px;
+  --el-font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --el-box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --el-box-shadow-light: 0 1px 2px 0 rgb(0 0 0 / 0.04);
 }
 
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* --- 全局字体 --- */
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* --- Card 卡片 --- */
+.el-card {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--el-border-color) !important;
+  box-shadow: none !important;
 }
 
-.flex-1 {
-  flex: 1;
+/* --- Button 按钮 --- */
+.el-button {
+  border-radius: var(--radius) !important;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.el-button--primary {
+  --el-button-bg-color: oklch(0.546 0.245 262.88);
+  --el-button-border-color: oklch(0.546 0.245 262.88);
+  --el-button-hover-bg-color: oklch(0.48 0.22 262.88);
+  --el-button-hover-border-color: oklch(0.48 0.22 262.88);
+}
+.el-button--danger {
+  --el-button-bg-color: oklch(0.577 0.245 27.33);
+  --el-button-border-color: oklch(0.577 0.245 27.33);
+}
+.el-button--success {
+  --el-button-bg-color: oklch(0.588 0.158 163.68);
+  --el-button-border-color: oklch(0.588 0.158 163.68);
+}
+.el-button--warning {
+  --el-button-bg-color: oklch(0.681 0.162 75.45);
+  --el-button-border-color: oklch(0.681 0.162 75.45);
 }
 
-.ellipsis {
+/* --- Input 输入框 --- */
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
+  transition: box-shadow 0.15s ease;
+}
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px oklch(0.80 0.01 285.75) inset !important;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px oklch(0.546 0.245 262.88) inset, 0 0 0 3px oklch(0.546 0.245 262.88 / 0.1) !important;
+}
+
+/* --- Select 选择器 --- */
+.el-select__wrapper {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset !important;
+}
+
+/* --- Table 表格 --- */
+.el-table {
+  --el-table-border-color: oklch(0.922 0.004 285.82);
+  --el-table-header-bg-color: oklch(0.985 0.001 285.94);
+  border-radius: var(--radius) !important;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+.el-table th.el-table__cell {
+  font-weight: 600 !important;
+  color: oklch(0.40 0.008 285.75) !important;
+  background-color: oklch(0.985 0.001 285.94) !important;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: oklch(0.99 0 0) !important;
+}
+.el-table .el-table__body tr:hover > td.el-table__cell {
+  background-color: oklch(0.97 0.001 285.94) !important;
 }
 
-.mt-10 { margin-top: 10px; }
-.mt-20 { margin-top: 20px; }
-.mb-10 { margin-bottom: 10px; }
-.mb-20 { margin-bottom: 20px; }
-.ml-10 { margin-left: 10px; }
-.mr-10 { margin-right: 10px; }
-
-.card {
-  background: #fff;
-  border-radius: var(--border-radius);
-  padding: 20px;
+/* --- Dialog 对话框 --- */
+.el-dialog {
+  border-radius: calc(var(--radius) * 2) !important;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15) !important;
 }
+.el-dialog__header {
+  padding: 20px 24px 12px !important;
+  margin-right: 0 !important;
+}
+.el-dialog__title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+}
+.el-dialog__body {
+  padding: 12px 24px 20px !important;
+}
+.el-dialog__footer {
+  padding: 12px 24px 20px !important;
+}
+
+/* --- Tag 标签 --- */
+.el-tag {
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  padding: 0 10px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+}
+.el-tag--small {
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+/* --- Pagination 分页 --- */
+.el-pagination .el-pager li {
+  border-radius: var(--radius) !important;
+  min-width: 32px !important;
+  height: 32px !important;
+}
+.el-pagination .btn-prev,
+.el-pagination .btn-next {
+  border-radius: var(--radius) !important;
+}
+
+/* --- Form 表单 --- */
+.el-form-item__label {
+  font-weight: 500 !important;
+  color: oklch(0.40 0.008 285.75) !important;
+}
+
+/* --- Dropdown 下拉菜单 --- */
+.el-dropdown-menu {
+  border-radius: var(--radius) !important;
+  border: 1px solid oklch(0.922 0.004 285.82) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+  padding: 4px !important;
+}
+.el-dropdown-menu__item {
+  border-radius: calc(var(--radius) * 0.6) !important;
+  padding: 6px 12px !important;
+  font-size: 14px !important;
+}
+
+/* --- Menu 菜单 --- */
+.el-menu {
+  border-right: none !important;
+}
+
+/* --- Breadcrumb 面包屑 --- */
+.el-breadcrumb__inner {
+  font-weight: 400 !important;
+}
+
+/* --- Tabs 标签页 --- */
+.el-tabs__item {
+  font-weight: 500 !important;
+}
+
+/* --- Message 消息提示 --- */
+.el-message {
+  border-radius: var(--radius) !important;
+  border: 1px solid oklch(0.922 0.004 285.82) !important;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05) !important;
+}
+
+/* --- MessageBox 消息弹框 --- */
+.el-message-box {
+  border-radius: calc(var(--radius) * 2) !important;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15) !important;
+}
+
+/* --- Tooltip 提示 --- */
+.el-tooltip__popper {
+  border-radius: var(--radius) !important;
+}
+
+/* --- Badge 徽标 --- */
+.el-badge__content {
+  border-radius: 9999px !important;
+}
+
+/* --- Avatar 头像 --- */
+.el-avatar {
+  --el-avatar-bg-color: oklch(0.97 0.001 285.94);
+  color: oklch(0.40 0.008 285.75) !important;
+}
+
+/* --- Progress 进度条 --- */
+.el-progress-bar__outer {
+  border-radius: 9999px !important;
+}
+.el-progress-bar__inner {
+  border-radius: 9999px !important;
+}
+
+/* --- Switch 开关 --- */
+.el-switch {
+  --el-switch-on-color: oklch(0.546 0.245 262.88);
+}
+
+/* --- Checkbox 复选框 --- */
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background-color: oklch(0.546 0.245 262.88) !important;
+  border-color: oklch(0.546 0.245 262.88) !important;
+}
+
+/* --- Radio 单选框 --- */
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: oklch(0.546 0.245 262.88) !important;
+  border-color: oklch(0.546 0.245 262.88) !important;
+}
+
+/* --- 自定义滚动条 --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.80 0.006 285.75);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.65 0.01 285.75);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+

@@ -1,24 +1,57 @@
-/* CSS 变量 */
-:root {
-  --primary-color: #409eff;
-  --success-color: #67c23a;
-  --warning-color: #e6a23c;
-  --danger-color: #f56c6c;
-  --info-color: #909399;
+@theme {
+  /* shadcn/ui 风格色彩系统 - oklch */
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0.004 285.82);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.145 0.004 285.82);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.145 0.004 285.82);
+  --color-primary: oklch(0.205 0.006 285.75);
+  --color-primary-foreground: oklch(0.985 0.001 285.88);
+  --color-secondary: oklch(0.97 0.001 285.94);
+  --color-secondary-foreground: oklch(0.205 0.006 285.75);
+  --color-muted: oklch(0.97 0.001 285.94);
+  --color-muted-foreground: oklch(0.556 0.009 285.75);
+  --color-accent: oklch(0.97 0.001 285.94);
+  --color-accent-foreground: oklch(0.205 0.006 285.75);
+  --color-destructive: oklch(0.577 0.245 27.33);
+  --color-destructive-foreground: oklch(0.985 0.001 285.88);
+  --color-success: oklch(0.588 0.158 163.68);
+  --color-success-foreground: oklch(0.985 0.001 285.88);
+  --color-warning: oklch(0.681 0.162 75.45);
+  --color-warning-foreground: oklch(0.205 0.006 285.75);
+  --color-border: oklch(0.922 0.004 285.82);
+  --color-input: oklch(0.922 0.004 285.82);
+  --color-ring: oklch(0.708 0.006 285.75);
 
-  --bg-color: #f5f7fa;
-  --sidebar-bg: #304156;
-  --sidebar-active-bg: #1890ff;
+  /* 语义色 - 覆盖 Element Plus */
+  --color-el-primary: oklch(0.546 0.245 262.88);
+  --color-el-success: oklch(0.588 0.158 163.68);
+  --color-el-warning: oklch(0.681 0.162 75.45);
+  --color-el-danger: oklch(0.577 0.245 27.33);
+  --color-el-info: oklch(0.556 0.009 285.75);
 
-  --text-primary: #303133;
-  --text-regular: #606266;
-  --text-secondary: #909399;
-  --text-placeholder: #c0c4cc;
+  /* 布局 */
+  --color-bg: oklch(0.985 0.001 285.94);
+  --color-sidebar: oklch(1 0 0);
+  --color-sidebar-foreground: oklch(0.556 0.009 285.75);
+  --color-sidebar-accent: oklch(0.97 0.001 285.94);
+  --color-sidebar-accent-foreground: oklch(0.205 0.006 285.75);
+  --color-sidebar-border: oklch(0.922 0.004 285.82);
+  --color-sidebar-logo: oklch(0.985 0.001 285.94);
 
-  --border-color: #dcdfe6;
-  --border-radius: 4px;
+  /* 文本 */
+  --color-text-primary: oklch(0.145 0.004 285.82);
+  --color-text-regular: oklch(0.40 0.008 285.75);
+  --color-text-secondary: oklch(0.556 0.009 285.75);
+  --color-text-placeholder: oklch(0.708 0.006 285.75);
 
-  --header-height: 60px;
-  --sidebar-width: 210px;
-  --sidebar-collapsed-width: 64px;
+  /* 边框 */
+  --color-border: oklch(0.922 0.004 285.82);
+
+  /* 布局尺寸 */
+  --header-height: 56px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 60px;
+  --radius: 0.5rem;
 }

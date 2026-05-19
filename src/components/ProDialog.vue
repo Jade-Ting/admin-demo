@@ -70,7 +70,8 @@ defineExpose({ visible })
 </script>
 
 <style scoped>
+@reference "tailwindcss";
 :deep(.el-dialog__body) {
-  padding: 20px;
+  @apply p-5;
 }
 </style>
